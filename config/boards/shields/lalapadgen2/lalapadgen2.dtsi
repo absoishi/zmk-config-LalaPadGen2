@@ -24,6 +24,15 @@
 #define POS_TP_DOWN_R  66
 #define POS_TP_PINCH_R 67
 
+// トラックパッドの速度調整(掛ける数 割る数)。値を大きくするほど速い。
+// 細かい調整はビルド不要で、システムレイヤーの ZDS_XY / ZDS_SC キーでも行える。
+#define TP_CURSOR_SPEED       2 5
+#define TP_CURSOR_SPEED_SLOW  1 15
+// スクロールの -1 は macOS の「ナチュラルなスクロール」がオンの前提。
+// オフで使う場合は (-1) を 1 にする。
+#define TP_SCROLL_SPEED       (-1) 12
+#define TP_SCROLL_SPEED_SLOW  (-1) 40
+
 / {
     chosen {
         zmk,physical-layout = &lalapadgen2_physical_layout;
@@ -159,15 +168,15 @@
         status = "disabled";
         device = <&trackpad_split_R>;
         input-processors = <&trackpad_key_behaviors_R>,
-                           <&zip_xy_scaler 1 5>,
-                           <&zip_scroll_scaler 1 12>,
+                           <&zip_xy_scaler TP_CURSOR_SPEED>,
+                           <&zip_scroll_scaler TP_SCROLL_SPEED>,
                            <&zip_dynamic_xy_scaler>,
                            <&zip_dynamic_scroll_scaler>;
         lowspeedmode {
             layers = <1>,<2>;
             input-processors =  <&trackpad_key_behaviors_R>,
-                                <&zip_xy_scaler 1 15>,
-                                <&zip_scroll_scaler 1 40>,
+                                <&zip_xy_scaler TP_CURSOR_SPEED_SLOW>,
+                                <&zip_scroll_scaler TP_SCROLL_SPEED_SLOW>,
                                 <&zip_dynamic_xy_scaler>,
                                 <&zip_dynamic_scroll_scaler>;
         };
@@ -177,15 +186,15 @@
         status = "disabled";
         device = <&trackpad_split_L>;
         input-processors = <&trackpad_key_behaviors_L>,
-                           <&zip_xy_scaler 1 5>,
-                           <&zip_scroll_scaler 1 12>,
+                           <&zip_xy_scaler TP_CURSOR_SPEED>,
+                           <&zip_scroll_scaler TP_SCROLL_SPEED>,
                            <&zip_dynamic_xy_scaler>,
                            <&zip_dynamic_scroll_scaler>;
         lowspeedmode {
             layers = <1>,<2>;
             input-processors =  <&trackpad_key_behaviors_L>,
-                                <&zip_xy_scaler 1 15>,
-                                <&zip_scroll_scaler 1 40>,
+                                <&zip_xy_scaler TP_CURSOR_SPEED_SLOW>,
+                                <&zip_scroll_scaler TP_SCROLL_SPEED_SLOW>,
                                 <&zip_dynamic_xy_scaler>,
                                 <&zip_dynamic_scroll_scaler>;
         };
