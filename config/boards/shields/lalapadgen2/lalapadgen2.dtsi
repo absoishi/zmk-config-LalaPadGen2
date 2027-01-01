@@ -28,8 +28,8 @@
 // 細かい調整はビルド不要で、システムレイヤーの ZDS_XY / ZDS_SC キーでも行える。
 #define TP_CURSOR_SPEED       2 5
 #define TP_CURSOR_SPEED_SLOW  1 15
-// スクロールの -1 は macOS の「ナチュラルなスクロール」がオンの前提。
-// オフで使う場合は (-1) を 1 にする。
+// スクロールの符号は現在 1(正)。現在の macOS の設定と Mac Mouse Fix の併用で、自然な向きになる値。
+// 向きを反転する場合は、TP_SCROLL_SPEED と TP_SCROLL_SPEED_SLOW の両方を (-1) にする。
 #define TP_SCROLL_SPEED       1 12
 #define TP_SCROLL_SPEED_SLOW  1 40
 
