@@ -30,8 +30,8 @@
 #define TP_CURSOR_SPEED_SLOW  1 15
 // スクロールの -1 は macOS の「ナチュラルなスクロール」がオンの前提。
 // オフで使う場合は (-1) を 1 にする。
-#define TP_SCROLL_SPEED       (-1) 12
-#define TP_SCROLL_SPEED_SLOW  (-1) 40
+#define TP_SCROLL_SPEED       1 12
+#define TP_SCROLL_SPEED_SLOW  1 40
 
 / {
     chosen {
